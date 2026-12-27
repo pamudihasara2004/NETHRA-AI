@@ -1,3 +1,4 @@
+
 import streamlit as st
 import numpy as np
 import json
@@ -560,10 +561,10 @@ if image_file is not None:
                 st.success(T["new_image"])
 
     except Exception as error:
-    import traceback
 
-    st.error("Application Error")
-    st.code(traceback.format_exc())
+        print("Image loading error:", error)
+        st.error(T["failed_image"])
+        image = None
 
 
 st.divider()
@@ -868,6 +869,7 @@ if st.button(T["analyze"], use_container_width=True):
             st.success(T["download_success"])
 
         except Exception as error:
+            import traceback
 
-            print("Application error:", error)
-            st.error(T["error"])
+            st.error("Application Error")
+            st.code(traceback.format_exc())
