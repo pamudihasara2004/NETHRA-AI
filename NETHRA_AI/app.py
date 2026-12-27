@@ -376,7 +376,7 @@ def load_label_font(language, size=22):
     return ImageFont.truetype(
         str(font_path),
         size,
-        layout_engine=ImageFont.Layout.RAQM
+        return ImageFont.truetype(str(font_path), size)
     )
 
 
@@ -419,8 +419,7 @@ def draw_detections(image, boxes, model, language):
         text_bbox = draw.textbbox(
             (0, 0),
             label,
-            font=font,
-            direction="ltr"
+            font=font
         )
 
         text_width = text_bbox[2] - text_bbox[0]
@@ -458,8 +457,7 @@ def draw_detections(image, boxes, model, language):
             ),
             label,
             font=font,
-            fill=(255, 255, 255),
-            direction="ltr"
+            fill=(255, 255, 255)
         )
 
         detection_details.append({
