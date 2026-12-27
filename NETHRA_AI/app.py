@@ -215,17 +215,17 @@ st.markdown(f"""
 <style>
 
 /* Background */
-.stApp {{
+.stApp {{{{
     background: linear-gradient(135deg, #080d27, #17113a, #101b3d);
     color: white;
-}}
+}}}}
 
 /* General text */
-h1, h2, h3, p, label {{
+h1, h2, h3, p, label {{{{
     color: white !important;
-}}
+}}}}
 
-.main-title {{
+.main-title {{{{
     text-align: center;
     font-size: 44px;
     font-weight: 900;
@@ -233,18 +233,18 @@ h1, h2, h3, p, label {{
     letter-spacing: 3px;
     margin-top: 10px;
     margin-bottom: 5px;
-}}
+}}}}
 
-.subtitle {{
+.subtitle {{{{
     text-align: center;
     font-size: 18px;
     color: #c5c9e8;
     margin-bottom: 25px;
-}}
+}}}}
 
 /* Main buttons */
 div.stButton > button,
-div.stDownloadButton > button {{
+div.stDownloadButton > button {{{{
     background: linear-gradient(90deg, #6558e8, #3186ed);
     color: white;
     border: none;
@@ -252,41 +252,41 @@ div.stDownloadButton > button {{
     padding: 12px 25px;
     font-weight: bold;
     width: 100%;
-}}
+}}}}
 
 /* Metrics */
-[data-testid="stMetric"] {{
+[data-testid="stMetric"] {{{{
     background: rgba(255,255,255,0.08);
     padding: 18px;
     border-radius: 12px;
     border: 1px solid rgba(140,158,255,0.2);
-}}
+}}}}
 
-[data-testid="stMetricValue"] {{
+[data-testid="stMetricValue"] {{{{
     color: #8cafff;
-}}
+}}}}
 
 /* Upload and camera cards */
 [data-testid="stFileUploader"],
-[data-testid="stCameraInput"] {{
+[data-testid="stCameraInput"] {{{{
     background: rgba(255,255,255,0.05);
     padding: 12px;
     border-radius: 14px;
     border: 1px solid rgba(140,158,255,0.3);
-}}
+}}}}
 
 /* Camera button - keep it visible */
-[data-testid="stCameraInput"] button {{
+[data-testid="stCameraInput"] button {{{{
     background: linear-gradient(90deg, #6558e8, #3186ed) !important;
     color: white !important;
     border-radius: 10px !important;
     border: none !important;
     font-size: 15px !important;
     padding: 10px 20px !important;
-}}
+}}}}
 
 /* Upload button */
-[data-testid="stFileUploaderDropzone"] button {
+[data-testid="stFileUploaderDropzone"] button {{
     background: linear-gradient(90deg, #6558e8, #3186ed) !important;
     color: transparent !important;
     border: none !important;
@@ -294,56 +294,56 @@ div.stDownloadButton > button {{
     font-size: 0 !important;
     padding: 10px 20px !important;
     position: relative !important;
-}
+}}
 
 /* Hide Streamlit's original English label inside the button */
-[data-testid="stFileUploaderDropzone"] button span {
+[data-testid="stFileUploaderDropzone"] button span {{
     display: none !important;
-}
+}}
 
 /* Show only the selected-language label */
-[data-testid="stFileUploaderDropzone"] button::after {
+[data-testid="stFileUploaderDropzone"] button::after {{
     content: "{upload_button_text}";
     display: inline-block;
     font-size: 14px !important;
     color: white !important;
-}
-
-/* Camera button text */
-[data-testid="stCameraInput"] button {{
-    font-size: 0 !important;
 }}
 
-[data-testid="stCameraInput"] button::after {{
+/* Camera button text */
+[data-testid="stCameraInput"] button {{{{
+    font-size: 0 !important;
+}}}}
+
+[data-testid="stCameraInput"] button::after {{{{
     content: "{take_photo_text}";
     font-size: 14px;
     color: white;
-}}
+}}}}
 
 /* Hide toolbar and deploy */
-[data-testid="stToolbar"] {{
+[data-testid="stToolbar"] {{{{
     visibility: hidden !important;
-}}
+}}}}
 
-#MainMenu {{
+#MainMenu {{{{
     visibility: hidden !important;
-}}
+}}}}
 
 /* Image corners */
-[data-testid="stImage"] img {{
+[data-testid="stImage"] img {{{{
     border-radius: 12px;
-}}
+}}}}
 
 /* Select box */
-[data-baseweb="select"] {{
+[data-baseweb="select"] {{{{
     background: rgba(255,255,255,0.08);
     border-radius: 10px;
-}}
+}}}}
 
 /* Dividers */
-hr {{
+hr {{{{
     border-color: rgba(255,255,255,0.18);
-}}
+}}}}
 
 </style>
 """, unsafe_allow_html=True)
