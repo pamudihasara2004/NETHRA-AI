@@ -560,10 +560,10 @@ if image_file is not None:
                 st.success(T["new_image"])
 
     except Exception as error:
+    import traceback
 
-        print("Image loading error:", error)
-        st.error(T["failed_image"])
-        image = None
+    st.error("Application Error")
+    st.code(traceback.format_exc())
 
 
 st.divider()
