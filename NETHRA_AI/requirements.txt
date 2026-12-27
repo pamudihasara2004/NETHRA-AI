@@ -1,6 +1,6 @@
 streamlit
 ultralytics
-opencv-python-headless==4.11.0.86
+opencv-python==4.11.0.86
 Pillow
 ImageHash
 numpy==1.26.4

@@ -1,4 +1,3 @@
-
 import streamlit as st
 import numpy as np
 import json
@@ -287,20 +286,28 @@ div.stDownloadButton > button {{
 }}
 
 /* Upload button */
-[data-testid="stFileUploaderDropzone"] button {{
+[data-testid="stFileUploaderDropzone"] button {
     background: linear-gradient(90deg, #6558e8, #3186ed) !important;
-    color: white !important;
+    color: transparent !important;
     border: none !important;
     border-radius: 10px !important;
     font-size: 0 !important;
     padding: 10px 20px !important;
-}}
+    position: relative !important;
+}
 
-[data-testid="stFileUploaderDropzone"] button::after {{
+/* Hide Streamlit's original English label inside the button */
+[data-testid="stFileUploaderDropzone"] button span {
+    display: none !important;
+}
+
+/* Show only the selected-language label */
+[data-testid="stFileUploaderDropzone"] button::after {
     content: "{upload_button_text}";
-    font-size: 14px;
-    color: white;
-}}
+    display: inline-block;
+    font-size: 14px !important;
+    color: white !important;
+}
 
 /* Camera button text */
 [data-testid="stCameraInput"] button {{
@@ -373,11 +380,9 @@ def load_label_font(language, size=22):
     if not font_path.exists():
         raise FileNotFoundError(f"Font file not found: {font_path}")
 
-    return ImageFont.truetype(
-        str(font_path),
-        size,
-        return ImageFont.truetype(str(font_path), size)
-    )
+    # Use Pillow's default layout engine for compatibility with
+    # Streamlit Cloud installations that do not include libraqm.
+    return ImageFont.truetype(str(font_path), size)
 
 
 # ==================================================
@@ -544,7 +549,7 @@ if image_file is not None:
 
             st.image(
                 image,
-                use_container_width=True
+                width="stretch"
             )
 
             st.subheader(T["duplicate_title"])
@@ -572,7 +577,7 @@ st.divider()
 # ANALYZE IMAGE
 # ==================================================
 
-if st.button(T["analyze"], use_container_width=True):
+if st.button(T["analyze"], width="stretch"):
 
     if image is None:
 
@@ -657,11 +662,11 @@ if st.button(T["analyze"], use_container_width=True):
 
                 with before_col:
                     st.markdown(f"**{T['original']}**")
-                    st.image(image, use_container_width=True)
+                    st.image(image, width="stretch")
 
                 with after_col:
                     st.markdown(f"**{T['enhanced']}**")
-                    st.image(enhanced_image, use_container_width=True)
+                    st.image(enhanced_image, width="stretch")
 
                 method_text = {
                     "brightness": "enhancement_brightness",
@@ -757,7 +762,7 @@ if st.button(T["analyze"], use_container_width=True):
 
             st.image(
                 annotated_image,
-                use_container_width=True
+                width="stretch"
             )
 
             # ==================================================
@@ -851,7 +856,7 @@ if st.button(T["analyze"], use_container_width=True):
                     data=image_buffer.getvalue(),
                     file_name="nethra_detected_image.png",
                     mime="image/png",
-                    use_container_width=True
+                    width="stretch"
                 )
 
             with download_col2:
@@ -861,13 +866,12 @@ if st.button(T["analyze"], use_container_width=True):
                     data=json_bytes,
                     file_name="nethra_results.json",
                     mime="application/json",
-                    use_container_width=True
+                    width="stretch"
                 )
 
             st.success(T["download_success"])
 
         except Exception as error:
-            import traceback
 
-            st.error("Application Error")
-            st.code(traceback.format_exc())
+            print("Application error:", error)
+            st.error(T["error"])
